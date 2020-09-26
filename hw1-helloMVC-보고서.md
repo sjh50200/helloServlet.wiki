@@ -1,0 +1,4 @@
+register를 위한 페이지를 만들기 위해서 주어진 코드를 살펴보았습니다.
+Customerservice.java가 싱글턴으로 작동되며 인스턴스를 받아와서 한개의 인스턴스만 사용하도록 되어 있습니다.
+필수적으로 register 페이지를 만들기 위해서는 Customerservice.getInstance() 함수를 불러와서 그 인스턴스 객체 내에서 함수를 불러와서 사용하여야 합니다. Customerservice 클래스에는 addcustomer() 함수가 있고 파라미터로 customer 객체를 받아오게 되어 있습니다. 그래서 doRegister.java 파일에 customer객체를 만들어 주었고, registerForm.jsp 에서 post방식으로 가져온 모든 인자들을 객체에 삽입시켜 주었습니다. 그 후 service 인스턴스에 객체를 넘겨주어서 service 내의 맵에 아이디와 객체를 저장시켜 주었습니다.
+그 후 로그인 페이지를 가서 폼 작성을 하게 되면 작성된 customer.id 를 service의 Map에서 매칭을 시킵니다. 일치하게 되면 customer.id의 키 값에 저장된 객체와 password를 비교하게 됩니다. 만약 일치하게 되면 loginSuccess 페이지가 나오며 위의 한 과정이라도 일치하지 않게 될 시 loginFail 페이지가 나오게 됩니다.
